@@ -1,5 +1,6 @@
-Markdown
 # 🚀 AI Challenge 2026 - Multimedia Search Engine
+
+**Đơn vị / Đội thi:** Nhóm R&D - Đại học Công nghệ Đồng Nai (DNTU)
 
 Mã nguồn hệ thống Trợ lý ảo thông minh hỗ trợ phân tích và truy xuất thông tin chuyên sâu trong dữ liệu lớn multimedia (Lifelog Search Challenge & Video Browser Showdown).
 
@@ -106,8 +107,8 @@ Hoặc khởi động lại VS Code bằng lệnh Reload Window.
 👥 6. Thành viên Đội ngũ Phát triển
 Hoàng Phương Thảo
 
-Nguyễn Thuỳ Trang 
+Nguyễn Thuỳ Trang
 
-Nguyễn Lê Vĩnh Phúc 
+Nguyễn Lê Vĩnh Phúc
 
-Nguyễn QuốcThành 
+Nguyễn Quốc Thành
