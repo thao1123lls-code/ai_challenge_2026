@@ -1,6 +1,6 @@
 # 🚀 AI Challenge 2026 - Multimedia Search Engine
 
-**Đơn vị / Đội thi:** Nhóm R&D - Đại học Công nghệ Đồng Nai (DNTU)
+**Đơn vị / Đội thi:** Nhóm PTTT - Đại học Công nghệ Đồng Nai (DNTU)
 
 Mã nguồn hệ thống Trợ lý ảo thông minh hỗ trợ phân tích và truy xuất thông tin chuyên sâu trong dữ liệu lớn multimedia (Lifelog Search Challenge & Video Browser Showdown).
 
