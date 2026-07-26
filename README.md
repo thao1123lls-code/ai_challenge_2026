@@ -15,20 +15,20 @@ graph TD
     
     %% Khối Xử lý Web & API
     UI -->|POST /api/search| API{Next.js Backend Route: /api/search}
-    API -->|"Chuyển Text thành Vector"| Model_Text["Xenova/all-MiniLM-L6-v2 (Transformers.js)"]
-    Model_Text -->|"Vector 384 chiều"| API
+    API -->|Chuyển Text thành Vector| Model_Text>Xenova/all-MiniLM-L6-v2 Transformers.js]
+    Model_Text -->|Vector 384 chiều| API
     
     %% Khối Cơ sở dữ liệu
     API -->|Truy vấn Cosine Similarity| DB[(PostgreSQL + pgvector)]
     
     %% Khối Xử lý Dữ liệu Offline (AI Pipeline)
     Data[Dữ liệu Video Thô] -->|Đầu vào| Pipeline(Python OpenCV + CLIP Pipeline)
-    Pipeline -->|Cắt Khung hình & Lưu ảnh| Storage[Thư mục: public/frames]
-    Pipeline -->|Chạy CLIP Model| Model_Img[OpenAI CLIP ViT-B/32]
-    Model_Img -->|Lưu Vector 512 chiều & Object Detection| DB
+    Pipeline -->|Cắt Khung hình và Lưu ảnh| Storage[Thư mục public/frames]
+    Pipeline -->|Chạy CLIP Model| Model_Img>OpenAI CLIP ViT-B/32]
+    Model_Img -->|Lưu Vector 512 chiều và Object Detection| DB
     
     %% Trả kết quả
-    DB -->|Danh sách khung hình, Objects & Video Metadata| API
+    DB -->|Danh sách khung hình, Objects và Video Metadata| API
     API -->|Trả JSON| UI
     Storage -.->|Hiển thị Thumbnail tĩnh| UI
 ```
