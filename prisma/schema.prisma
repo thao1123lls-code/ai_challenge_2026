@@ -1,0 +1,50 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+model Video {
+  id        String       @id @default(cuid())
+  title     String
+  filePath  String?      
+  createdAt DateTime     @default(now())
+  frames    VideoFrame[]
+}
+
+model VideoFrame {
+  id            Int             @id @default(autoincrement())
+  video         Video           @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  videoId       String
+  timestamp     Float
+  clipEmbedding Unsupported("vector(384)")?
+  objects       ObjectInFrame[]
+  metadata      Json?           @default("{}")
+}
+
+enum ObjectCategory {
+  PERSON
+  CAR
+  ANIMAL
+  FURNITURE
+  ELECTRONICS
+  OTHER
+}
+
+model ObjectInFrame {
+  id         Int            @id @default(autoincrement())
+  frame      VideoFrame     @relation(fields: [frameId], references: [id], onDelete: Cascade)
+  frameId    Int
+  label      String
+  category   ObjectCategory @default(OTHER)
+  confidence Float
+  x_min      Float
+  y_min      Float
+  x_max      Float
+  y_max      Float
+}
