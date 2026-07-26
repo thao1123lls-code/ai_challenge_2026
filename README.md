@@ -15,8 +15,8 @@ graph TD
     
     %% Khối Xử lý Web & API
     UI -->|POST /api/search| API{Next.js Backend Route: /api/search}
-    API -->|Chuyển Text thành Vector| Model_Text[Xenova/all-MiniLM-L6-v2 (Transformers.js)]
-    Model_Text -->|Vector 384 chiều| API
+    API -->|"Chuyển Text thành Vector"| Model_Text["Xenova/all-MiniLM-L6-v2 (Transformers.js)"]
+    Model_Text -->|"Vector 384 chiều"| API
     
     %% Khối Cơ sở dữ liệu
     API -->|Truy vấn Cosine Similarity| DB[(PostgreSQL + pgvector)]
